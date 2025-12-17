@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Omega Logistics Ltd</title>
+  <link rel="stylesheet" href="serviceminified.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  </head>
+  <style>
+ /* --- Professional Success Popup Styling --- */
+
+/* 1. Backdrop and Centering */
+#trackingSuccess {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ensure the backdrop covers everything */
+    background: rgba(0, 0, 0, 0.6); 
+    display: none; /* Controlled by JS to show/hide */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Must be above everything else */
+    padding: 20px;
+}
+
+/* 2. Popup Box Style */
+#trackingSuccess .popup-box-content {
+    background: #ffffff; 
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 33, 71, 0.2);
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* 3. Heading and Text */
+#trackingSuccess h3 {
+    color: var(--accent, #002147); /* Use your primary color */
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* 4. Tracking ID Display */
+#generatedTracking {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent, #002147); /* Primary color */
+    background-color: #f0f7ff; /* Light background for emphasis */
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px dashed #cccccc;
+    display: block;
+    margin: 15px 0 25px 0;
+    cursor: text;
+}
+
+/* 5. Button Group */
+#trackingSuccess .btn-group-popup {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* 6. Simple Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+  </style>
+<body>
+
+ <!-- Header -->
+  <header id="header">
+    <div class="logo-container">
+      <a href="index.html" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+        <img src="logo1.webp" alt="Omega Logistics" class="logo">
+        <span class="company-name">Omega Logistics</span>
+      </a>
+      </div>
+   
+      <!-- 🌍 Language Switcher -->
+<div class="language-switcher">
+  <button class="lang-btn" onclick="toggleLangMenu()" aria-expanded="false">🌐</button>
+  <div id="langMenu" class="lang-menu">
+    <div class="lang-option" onclick="selectLanguage('en')">
+      <img src="https://i.ibb.co/q3WVqBWH/us.webp" alt="English Flag"> English
+    </div>
+    <div class="lang-option" onclick="selectLanguage('fr')">
+      <img src="https://i.ibb.co/hx3bqVqT/fr.webp" alt="French Flag"> Français
+    </div>
+    <div class="lang-option" onclick="selectLanguage('rw')">
+      <img src="https://i.ibb.co/WvK95rd6/rw.webp" alt="Rwanda Flag"> Kinyarwanda
+    </div>
+    <div class="lang-option" onclick="selectLanguage('sw')">
+      <img src="https://i.ibb.co/0pc8BqQZ/sw.webp" alt="Tanzania Flag"> Kiswahili
+    </div>
+  </div>
+</div>
+
+
+    <nav>
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+        
+      </ul>
+    </nav>
+            <!-- Hamburger Icon -->
+  <div class="menu-icon" id="open-menu">&#9776; </div>
+
+     <nav class="side-menu" id="side-menu">
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+     <div class="close-menu" id="close-menu">&times;</div>
+      
+    </nav>
+
+
+  </header>
+
+    <!-- Language popup (shows only first visit if not chosen) -->
+<div id="languagePopup" class="language-popup" role="dialog" aria-modal="true">
+  <div class="popup-box" role="document" aria-label="Choose language">
+    <h3>Choose language / Hitamo ururimi</h3>
+    <div class="language-options">
+      <button class="lang-btn" onclick="chooseLanguage('en')">English</button>
+      <button class="lang-btn" onclick="chooseLanguage('fr')">Français</button>
+      <button class="lang-btn" onclick="chooseLanguage('rw')">Kinyarwanda</button>
+      <button class="lang-btn" onclick="chooseLanguage('sw')">Kinyarwanda</button>
+    </div>
+    <p style="font-size:0.85rem;margin-top:10px;color:rgba(255,255,255,0.95)">You can change language later in the header 🌍</p>
+  </div>
+</div>
+
+<!-- Services Section -->
+ <section class="contact-hero">
+  <div class="overlay"></div>
+  <div class="contact-content">
+  <h1 data-lang="services_title">Services,  <span style="background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">We Offer You</span></h1>
+  <p data-lang="services_subtitle">Our Professional Logistics Services is Reliable, on-time, and tailored transport solutions across Africa and beyond.</p>
+  </div>
+      <div class="hero-slideshow">
+     <img src="image/logi.webp" alt="logi" class="active">
+     <img src="image/logist.webp" alt="logist">
+     <img src="image/view.webp" alt="view">
+     <img src="image/used.webp" alt="used">
+     <img src="image/log.webp" alt="used">
+     <img src="image/skyview.webp" alt="used">
+
+  </div>
+
+ </section>
+<section class="freight-section" id="freight-section">
+<div id="trackingSuccess" class="success-popup" style="display:none;">
+    <div class="popup-box-content"> <h3>Shipment Booked Successfully 🎉</h3>
+        <p style="opacity: 0.8; margin-bottom: 5px;">Keep this ID to track your cargo:</p>
+        <strong id="generatedTracking"></strong>
+        <div class="btn-group-popup"> <button id="copyTrackingBtn" class="btn btn-primary-small">
+                <i class="fas fa-copy"></i> Copy ID
+            </button>
+            <button onclick="document.getElementById('trackingSuccess').style.display='none';" class="btn btn-secondary-small">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+   <h2 data-lang="Choose" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Choose Any Service</h2>
+   <p data-lang="choose_para">You Can Choose Any Service</p>
+  <div class="freight-grid" id="freight-card">
+    <div class="freight-card" data-service="custom" id="freightCard">
+      <img src="https://i.ibb.co/dwJNtXfY/custom.webp" alt="Customs Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/7dN3QBSm"></a>
+      <div class="service-content">
+      <div class="service-icon"><i class="fas fa-file-invoice"></i></div>
+      <h3 data-lang="custom">Customs Clearance</h3>
+      <p data-lang="custom_p">We act on behalf of importers and exporters when clearing goods through customs, saving our clients the mounting work involved.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+
+    <div class="freight-card" data-service="import" id="freightCard">
+      <img src="https://i.ibb.co/bgJxwBKm/import.webp" alt="Import Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/xSHy9j7L"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-file-import"></i></div>
+      <h3 data-lang="import">Import Clearance</h3>
+      <p data-lang="import_para">Our experienced team will walk you through every step of the import process, from customs clearance to regulatory compliance.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+
+    <div class="freight-card" data-service="export" id="freightCard">
+      <img src="https://i.ibb.co/mrdCYwqz/export.webp" alt="Export Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/Y4J7KMkj"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-file-export"></i></div>
+      <h3 data-lang="export">Export Clearance</h3>
+      <p data-lang="export_para">We ensure that export customs clearance processes are conducted seamlessly with customs authorities before cargo departure.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="air" id="freightCard">
+      <img src="https://i.ibb.co/qMk7r41C/airfreight.webp" alt="Air Freight" class="service-image" loading="lazy"><a href="https://ibb.co/FbgmDf7X"></a>
+      <div class="service-content">
+      <div class="service-icon"><i class="fas fa-plane"></i></div>
+      <h3 data-lang="air">Air Freight</h3>
+      <p data-lang="air_para">Our experienced airfreight experts ensure fast and reliable solutions in every circumstance.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="ocean" id="freightCard">
+      <img src="https://i.ibb.co/7NvbHy05/oceanship.webp" alt="Ocean Freight" class="service-image" loading="lazy"> <a href="https://ibb.co/93nGJYdL"></a>
+   <div class="service-content">
+        <div class="service-icon"><i class="fas fa-ship"></i></div>
+      <h3 data-lang="maritime">Ocean Freight</h3>
+      <p data-lang="maritime_para">Access the world's largest shipping service platform for your specific ocean freight requirements.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="road" id="freightCard">
+      <img src="https://i.ibb.co/B2hTC1Kg/roadtransport.webp" alt="Road Transportation" class="service-image" loading="lazy"><a href="https://ibb.co/b54NKfRr"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-truck"></i></div>
+      <h3 data-lang="road">Road Transportaion</h3>
+      <p data-lang="road_para">Reliable ground transport solutions across East Africa with real-time tracking and secure delivery.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="warehouse" id="freightCard">
+      <img src="https://i.ibb.co/F4tksrbn/warehou.webp" alt="Warehousing" class="service-image" loading="lazy"> <a href="https://ibb.co/gZCbv2M6"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+      <h3 data-lang="warehouse">Warehousing</h3>
+      <p data-lang="warehouse_para">Complete warehouse services including receiving, storage, packing, tracking, and shipping your products.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="document" id="freightCard">
+      <img src="https://i.ibb.co/rGdZjKVY/document.webp" alt="Documentation" class="service-image" loading="lazy"><a href="https://ibb.co/SXfKjDzb"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+      <h3 data-lang="document">Documentation</h3>
+      <p data-lang="document_para">Automated documentation processes for efficient handling of all paperwork and regulatory requirements.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+    <div class="freight-card" data-service="advice" id="freightCard">
+      <img src="https://i.ibb.co/DPhKhzGx/management.webp" alt="Consulting" class="service-image" loading="lazy"><a href="https://ibb.co/dsFKFjbd"></a>
+      <div class="service-content">
+        <div class="service-icon"><i class="fas fa-users-cog"></i></div>
+      <h3 data-lang="advice">Advice & Management</h3>
+      <p data-lang="advice_para">Expert guidance on all import and export related issues, including turnover tax returns and compliance.</p>
+      <button class="learn-more-btn" data-lang="button">Request Service</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- popup Modal -->
+<div class="modal" id="serviceModal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <div id="modal-icon" class="modal-icon"></div>
+    <h3 id="modal-title" style="color: var(--light); text-align: center;" data-lang="custom"></h3>
+    <p id="modal-description" style="color: var(--light); text-align: center;" data-lang="custom_title"></p>
+    <ul id="modal-features" style="color: var(--light); text-align: auto;" data-lang="custom_para"></ul>
+    <button id="requestServiceBtn" class="learn-more-btn" data-lang="hero_cta">Request This Service</button>
+  </div>
+</div>   
+
+<!-- Quote Modal -->
+<div class="modal" id="quoteModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeQuote">&times;</span>
+    <h2 style="color: var(--light); border-bottom: 2px;" data-lang="book">Book Shipping Online</h2><br>
+
+    <form id="quoteForm" data-form-type="booking">
+
+      <input data-lang="name" id="name" type="text" placeholder="Name"  required>
+      <input id="company" name="company" type="text" placeholder="Company (optional)" data-lang="company">
+      <input id="bk_pickup" name="pickup" type="text" placeholder="Pickup Location" data-lang="pickup" required>
+
+      <input id="delivery" name="delivery" type="text" placeholder="Delivery Location" data-lang="delivery" required>
+      <input id="cargo" name="cargo" type="text" placeholder="Cargo Type & Size" data-lang="cargo" required>
+
+      <input id="email" name="email" type="email" placeholder="Email" data-lang="email" required>
+      <input id="tel" name="tel" type="tel" placeholder="Phone" data-lang="tel" required>
+      <input name="date" id="bk_date" type="date" required />
+ 
+      <textarea id="bk_notes" name="notes" placeholder="Message / Special Instructions" data-lang="message"></textarea>
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_subject" value="New booking from Omega Logistics website">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="formSource" value="Services Booking">
+
+      <button type="submit" id="submitBookingBtn" class="learn-more-btn" data-lang="submit">Submit</button>
+      
+    </form>
+
+  </div>
+</div>
+
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 data-lang="ready" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Ready to Move Forward?</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;" data-lang="ready_para">Let us handle your logistics needs with precision and care</p>
+      <div class="btn-group">
+        <a href="servicesample.html" class="btn btn-primary" data-lang="hero_cta">
+          <i class="fas fa-shipping-fast"></i> Request Service
+        </a>
+        <a href="contactsample.html" class="btn btn-secondary" data-lang="hero_ctaa"> 
+          <i class="fas fa-envelope"></i> Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-lang="company_name">Omega Logistics Ltd</h4>
+        <p data-lang="footer_p">Professional logistics company connecting businesses across East Africa and beyond.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/YourPageName"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/AngeuweraN"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-lang="quick">Quick Links</h4>
+        <a href="index.html" data-lang="home">Home</a>
+        <a href="aboutsample2.html" data-lang="about">About Us</a>
+        <a href="servicesample.html" data-lang="services">Services</a>
+        <a href="contactsample.html" data-lang="contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        <p><i class="fas fa-phone" ></i><a href="tel:+250784171803">+250 784171803</a></p>
+        <p><i class="fas fa-envelope"></i><a href="mailto:info@omegalogistics.com">info@omegalogistics.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-lang="last_footer">© 2025 Omega Logistics Ltd. All Rights Reserved.</p>
+      <p data-lang="last_footerp">Website Designed & Developed by <strong><span>Cyusa Chris</span></strong></p>
+    </div>
+  </footer>
+  
+<script>
+const langPopup = document.getElementById('languagePopup');
+const langMenu = document.getElementById('langMenu');
+
+// Dummy translations (replace with your actual ones)
+const translations = {
+  en: {
+    home: "Home",
+    about: "About",
+    services: "Services",
+    contact: "Contact",
+    services_title: "Services, We Offer you ",
+    services_subtitle: "Our Professional Logistics Services is Reliable, on-time, and tailored transport solutions across Africa and beyond.",
+    custom: "Customs Clearance",
+    custom_p: "We act on behalf of importers and exporters when clearing goods through customs, saving our clients the mounting work involved.",
+    button: "Request Service",
+    import: "Import Clearance",
+    import_para: "Our experienced team will walk you through every step of the import process, from customs clearance to regulatory compliance.",
+    export: "Export Clearance",
+    export_para: "We ensure that export customs clearance processes are conducted seamlessly with customs authorities before cargo departure.",
+    air: "Air Freight",
+    air_para: "Our experienced airfreight experts ensure fast and reliable solutions in every circumstance.",
+    maritime: "Ocean Freight",
+    maritime_para: "Access the world's largest shipping service platform for your specific ocean freight requirements.",
+    road: "Road Transportation",
+    road_para: "Reliable ground transport solutions across East Africa with real-time tracking and secure delivery.",
+    warehouse: "Warehousing",
+    warehouse_para: "Complete warehouse services including receiving, storage, packing, tracking, and shipping your products.",
+    document: "Documentation",
+    document_para: "Automated documentation processes for efficient handling of all paperwork and regulatory requirements.",
+    advice: "Advice & Management",
+    choose: "Choose Any Service",
+    choose_para: "You Can Choose Any Service",
+    advice_para: "Expert guidance on all import and export related issues, including turnover tax returns and compliance.",
+    ready: "Ready to Move Forward",
+    hero_cta: "Request a Service",
+    hero_ctaa: "Contact Us",
+    company_name: "Omega Logistics Ltd",
+    footer_p: "Professional logistics company connecting businesses across East Africa and beyond.",
+    quick: "Quick Links",
+    last_footer: "© 2025 Omega Logistics Ltd. All Rights Reserved.",
+    last_footerp: "Website Designed & Developed by Cyusa Chris",
+    book: "Book Shipping Online",
+    name: "Names",
+    company: "Company(Optional)",
+    pickup: "Pickup Location",
+    delivery: "Delivery Location",
+    cargo: "Cargo type & size",
+    email: "Email",
+    tel: "Tel",
+    message: "Message",
+    submit: "Submit",
+
+  },
+  fr: {
+  
+    hero_cta: "Demander un service",
+    hero_ctaa: "Contactez-nous",
+    services_title: "Services que nous vous proposons",
+    services_subtitle: "Nos services de logistique professionnelle offrent des solutions de transport fiables, ponctuelles et sur mesure à travers l'Afrique et au-delà.",
+    custom_p: "Nous agissons pour le compte des importateurs et des exportateurs lors du dédouanement des marchandises, épargnant ainsi à nos clients le travail considérable que cela implique.",
+    button: "Demander un service",
+    import: "Dédouanement à l'importation",
+    import_para: "Notre équipe expérimentée vous accompagnera à chaque étape du processus d'importation, du dédouanement à la conformité réglementaire.",
+    export: "Autorisation d'exportation",
+    export_para: "Nous veillons à ce que les procédures de dédouanement à l'exportation se déroulent sans accroc avec les autorités douanières avant le départ des marchandises.",
+    air_para: "Nos experts chevronnés en fret aérien garantissent des solutions rapides et fiables en toutes circonstances.",
+    maritime_para: "Accédez à la plus grande plateforme de services maritimes au monde pour vos besoins spécifiques en matière de fret maritime.",
+    road: "Transport routier",
+    road_para: "Solutions de transport terrestre fiables à travers l'Afrique de l'Est avec suivi en temps réel et livraison sécurisée.",
+    warehouse_para: "Services d'entreposage complets incluant la réception, le stockage, l'emballage, le suivi et l'expédition de vos produits.",
+    document: "Documentation",
+    document_para: "Processus de documentation automatisés pour une gestion efficace de tous les documents et exigences réglementaires.",
+    advice: "Conseil & Gestion",
+    advice_para: "Expert guidance on all import and export related issues, including turnover tax returns and compliance.",
+    ready: "Prêt à avancer",
+    ready_p: "Laissez-nous prendre en charge vos besoins logistiques avec précision et soin.",
+    company_name: "Omega Logistique Ltée",
+    footer_p: "Entreprise de logistique professionnelle reliant les entreprises à travers l'Afrique de l'Est et au-delà.",
+    home: "Page d'accueil",
+    about: "À propos",
+    ready: "Prêt à avancer",
+    ready_para: "Laissez-nous prendre en charge vos besoins logistiques avec précision et soin.",
+    custom: "Dédouanement",
+    air: "Fret aérien",
+    warehouse: "Entreposage",
+    maritime: "Fret maritime",
+    about_span: "Omega Logistique",
+    Choose: "Choisissez n'importe quel service",
+    choose_para: "Vous pouvez choisir n'importe quel service",
+    services: "Services",
+    contact: "Contact",
+    quick: "Liens rapides",
+    custom_para: "Couverture nationale, suivi GPS, dédouanement rapide, envois assurés",
+    custom_title: "Livraison de marchandises longue distance sûre et efficace avec suivi.",
+    custom_title: "",
+    last_footer: "© 2025 Omega Logistics Ltd. Tous droits réservés.",
+    last_footerp: "Site Web conçu et développé par Cyusa Chris",
+    book: "Réservez votre expédition en ligne",
+    name: "Noms",
+    company: "Société (facultatif)",
+    pickup: "Lieu de ramassage",
+    delivery: "Lieu de livraison",
+    cargo: "Type et taille de la cargaison",
+    email: "E-mail",
+    tel: "Tel",
+    message: "Message",
+    submit: "Soumettre",
+  
+
+
+  },
+  rw: {
+    home: "Ahabanza",
+    about: "Ibyerecyeye twe",
+    services: "Serivisi",
+    contact: "Twandicyire",
+    services_title: "Serivisi Tuguha ",
+    services_subtitle: "Serivisi zacu z’umwuga zo gutwara abantu ni serivisi zizewe, zitangwa ku gihe, kandi zijyanye n’ubwikorezi muri Afurika no hanze yayo.",
+    custom: "Gasutamo",
+    custom_p: "Dukorera mu izina ry'abatumiza ibicuruzwa mu mahanga n'abohereza ibicuruzwa mu mahanga iyo dukoresheje gasutamo, ibyo bikaba birengera abakiriya bacu akazi ko gushyiraho ibicuruzwa.",
+    button: "Saba Serivisi",
+    import: "Gutumiza Ibicuruzwa Mu Mahanga",
+    import_para: "Itsinda ryacu ry’inararibonye rizagufasha muri buri ntambwe yo gutumiza ibicuruzwa mu mahanga, kuva ku kwemererwa ibicuruzwa bya gasutamo kugeza ku kubahiriza amategeko.",
+    export: "Kohereza Ibicuruzwa Mu Mahanga",
+    export_para: "Turareba neza ko ibikorwa byo kohereza ibicuruzwa mu mahanga bikorwa neza n'inzego zishinzwe gasutamo mbere yuko ibicuruzwa bihaguruka.",
+    air: "Ubwikorezi bwo mu cyirere",
+    air_para: "Impuguke zacu z’inararibonye mu gutwara ibintu mu ndege zitanga ibisubizo byihuse kandi byizewe muri buri kibazo.",
+    maritime: "Ubwikorezi bwo mu Nyanja",
+    maritime_para: "Jya kuri urubuga runini ku isi rwa serivisi zo gutwara ibintu mu mazi kugira ngo umenye ibyo ukeneye mu gutwara ibintu mu mazi.",
+    road: "Ubwikorezi bwo mu muhanda",
+    road_para: "Uburyo bwizewe bwo gutwara abantu n'ibintu ku butaka muri Afurika y'Iburasirazuba hamwe no gukurikirana mu buryo bufatika no gutanga serivisi mu buryo bwizewe.",
+    warehouse: "Ububiko",
+    warehouse_para: "Serivisi zuzuye zo kubika ibicuruzwa birimo kwakira, kubika, gupakira, gukurikirana no kohereza ibicuruzwa byawe.",
+    document: "Inyandiko",
+    document_para: "Uburyo bwo kwandika inyandiko bwikora kugira ngo habeho uburyo bwiza bwo gucunga impapuro zose n'ibisabwa n'amategeko.",
+    advice: "Inama & Ubuyobozi",
+    advice_para: "Ubuyobozi bw'inzobere ku bibazo byose bifitanye isano n'ibitumizwa mu mahanga n'ibicuruzwa byoherezwa mu mahanga, harimo no gutanga imisoro ku bicuruzwa biva mu mahanga n'amategeko.",
+    ready: "Ushaka Gukomeza?",
+    hero_cta: "Saba Serivisi",
+    hero_ctaa: "Twandicyire",
+    services: "Serivisi",
+    hero_ctaa: "Twandicyire",
+    Choose: "Hitamo Serivisi",
+    choose_para: "Wahitamo Serivisi Ushaka",
+    company_name: "Omega Logistics Ltd",
+    footer_p: "Isosiyete y'umwuga ihuza ubucuruzi hirya no hino muri Afurika y'Iburasirazuba n'ahandi.",
+    quick: "Ihuza ryihuse",
+    last_footer: "© 2025 Omega Logistics Ltd. Uburenganzira Bwose Bwateganijwe na",
+    last_footerp: "Urubuga rwakozwe kandi rutunganywa na Cyusa Chris",
+    book: "Saba Serivisi kuri Interineti",
+    name: "Amazina Yawe",
+    company: "ikigo (cyangwa si ngombwa)",
+    pickup: "Aho Imizigo Ifatirwa",
+    delivery: "Aho imizigo ijyezwa",
+    cargo: "Ubwoko bw'imizigo n'ingano yayo",
+    email: "Imeri yawe",
+    tel: "Telefoni yawe",
+    message: "Ubutumwa",
+    submit: "Ohereza",
+  },
+  sw: {
+    home: "Nyumbani",
+    about: "Kuhusu",
+    services: "Huduma",
+    contact: "Wasiliana",
+    services_title: "Huduma Tunazokupa",
+    services_subtitle: "Huduma zetu za Kitaalamu za Usafirishaji ni za kuaminika, kwa wakati, na suluhisho za usafiri zilizoundwa mahususi kote Afrika na kwingineko.",
+    custom: "Kibali cha Forodha",
+    custom_p: "Tunatenda kwa niaba ya waagizaji na wauzaji bidhaa nje tunaposafirisha bidhaa kupitia forodha, na hivyo kuwaokoa wateja wetu kazi ya ufungaji inayohusika.",
+    button: "Omba Huduma",
+    import: "Kibali cha Kuingiza",
+    import_para: "Timu yetu yenye uzoefu itakuongoza katika kila hatua ya mchakato wa uagizaji, kuanzia kibali cha forodha hadi kufuata sheria.",
+    export: "Kibali cha Kusafirisha nje",
+    export_para: "Tunahakikisha kwamba michakato ya uondoaji wa forodha nje ya nchi inafanywa kwa urahisi na mamlaka ya forodha kabla ya kuondoka kwa mizigo.",
+    air: "Usafirishaji wa Anga",
+    air_para: "Wataalamu wetu wenye uzoefu wa usafirishaji wa ndege huhakikisha suluhisho za haraka na za kuaminika katika kila hali.",
+    maritime: "Usafirishaji wa Bahari",
+    maritime_para: "Fikia jukwaa kubwa zaidi la huduma ya usafirishaji duniani kwa mahitaji yako maalum ya usafirishaji wa baharini.",
+    road: "Usafiri wa Barabarani",
+    road_para: "Suluhisho za usafiri wa ardhini zinazoaminika kote Afrika Mashariki kwa ufuatiliaji wa wakati halisi na uwasilishaji salama.",
+    warehouse: "Ghala",
+    warehouse_para: "Huduma kamili za ghala ikiwa ni pamoja na kupokea, kuhifadhi, kufungasha, kufuatilia, na kusafirisha bidhaa zako.",
+    document: "Nyaraka",
+    document_para: "Michakato ya kiotomatiki ya uandishi wa nyaraka kwa ajili ya utunzaji bora wa makaratasi yote na mahitaji ya udhibiti.",
+    advice: "Ushauri na Usimamizi",
+    Choose: "Chagua Huduma Yoyote",
+    choose_para: "Unaweza Kuchagua Huduma Yoyote",
+    advice_para: "Mwongozo wa kitaalamu kuhusu masuala yote yanayohusiana na uagizaji na usafirishaji, ikiwa ni pamoja na marejesho ya kodi ya mauzo na uzingatiaji wa sheria.",
+    ready: "Uko Tayari Kusonga Mbele?",
+    ready_para: "Turuhusu kushughulikia mahitaji yako ya vifaa kwa usahihi na uangalifu",
+    hero_cta: "Omba Huduma",
+    hero_ctaa: "Wasiliana Nasi",
+    company_name: "Omega Logistics Ltd",
+    footer_p: "Kampuni ya kitaalamu ya usafirishaji inayounganisha biashara kote Afrika Mashariki na kwingineko.",
+    quick: "Viungo vya Haraka",
+    last_footer: "© 2025 Omega Logistics Ltd. Haki Zote Zimehifadhiwa.",
+    last_footerp: "Tovuti Imeundwa na Kutengenezwa na Cyusa Chris",
+    book: "omba huduma mtandaoni",
+    name: "Majina",
+    company: "Kampuni (Si lazima)",
+    pickup: "eneo la kuchukuliwa",
+    delivery: "eneo la usafirishaji",
+    cargo: "aina na ukubwa wa mizigo",
+    email: "barua pepe",
+    tel: "nambari ya simu",
+    message: "ujumbe",
+    submit: "wasilisha",
+
+  },
+};
+
+function applyLanguage(lang){
+  if(!translations[lang]) return;
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    const key = el.getAttribute('data-lang');
+    if (translations[lang][key]) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = translations[lang][key];
+      } else {
+        el.innerText = translations[lang][key];
+      }
+    }
+  });
+}
+
+function selectLanguage(lang){
+  localStorage.setItem('omega_lang', lang);
+  applyLanguage(lang);
+  langMenu.style.display = 'none';
+}
+
+function toggleLangMenu(){
+  langMenu.style.display = (langMenu.style.display === 'block') ? 'none' : 'block';
+}
+
+// On load
+document.addEventListener('DOMContentLoaded', ()=>{
+  const lang = localStorage.getItem('omega_lang') || 'en';
+  applyLanguage(lang);
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e)=>{
+  const btn = document.querySelector('.lang-btn');
+  if (!langMenu.contains(e.target) && !btn.contains(e.target)) {
+    langMenu.style.display = 'none';
+  }
+});
+</script>
+<script type="module">
+/* ================================
+   FIREBASE
+================================ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBkDyxU2WAyy8mBuIH3RmzpnrNY7tea-NU",
+  authDomain: "omega-logistics-bookings.firebaseapp.com",
+  projectId: "omega-logistics-bookings",
+  storageBucket: "omega-logistics-bookings.appspot.com",
+  messagingSenderId: "289820952373",
+  appId: "1:289820952373:web:a4e4eb5d4ae608835bee7c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ================================
+   UTILITIES
+================================ */
+function generateTrackingID() {
+  const year = new Date().getFullYear();
+  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+  return `OMG-${year}-${rand}`;
+}
+
+/* ================================
+   DOM ELEMENTS (DECLARE ONCE)
+================================ */
+const quoteModal = document.getElementById("quoteModal");
+const quoteForm = document.getElementById("quoteForm");
+const submitBookingBtn = document.getElementById("submitBookingBtn");
+const trackingSuccess = document.getElementById("trackingSuccess");
+const generatedTracking = document.getElementById("generatedTracking");
+const closeQuoteBtn = document.getElementById("closeQuote");
+
+const serviceModal = document.getElementById("serviceModal");
+const modalIcon = document.getElementById("modal-icon");
+const modalTitle = document.getElementById("modal-title");
+const modalDescription = document.getElementById("modal-description");
+const modalFeatures = document.getElementById("modal-features");
+const closeServiceModal = serviceModal?.querySelector(".close-btn");
+const requestBtn = document.getElementById("requestServiceBtn");
+
+/* ================================
+   BOOKING SUBMISSION
+===/* ================================
+    BOOKING SUBMISSION (SUCCESS FEEDBACK FIX)
+================================ */
+submitBookingBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const company = document.getElementById("company").value.trim();
+    
+    // Using the correct HTML IDs for form fields
+    const pickup = document.getElementById("bk_pickup").value.trim(); 
+    const delivery = document.getElementById("delivery").value.trim();
+    const cargo = document.getElementById("cargo").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+    const tel = document.getElementById("tel").value.trim();
+    const date = document.getElementById("bk_date")?.value.trim() || "";
+    const notes = document.getElementById("bk_notes")?.value.trim() || "";
+    
+    const service = document.getElementById("quoteForm").getAttribute("data-service-name") || "General Inquiry";
+
+    // Basic validation check
+    if (!name || !pickup || !delivery || !cargo || !email || !tel || !date) { 
+        alert("Please fill all required fields: Name, Pickup, Delivery, Cargo, Email, Phone, and Date.");
+        return; 
+    }
+
+    const trackingID = generateTrackingID();
+
+    try {
+        await addDoc(collection(db, "bookings"), {
+            trackingID,
+            name,
+            company,
+            pickup,
+            delivery,
+            cargo,
+            email,
+            tel,
+            date,
+            notes,
+            service,
+            status: "Pending",
+            timestamp: new Date().toISOString()
+        });
+
+        // 🏆 SUCCESS FEEDBACK LOGIC 🏆
+        
+        // 1. Clear the form
+        quoteForm.reset();
+        
+        // 2. Hide the booking form modal
+        document.getElementById("quoteModal").style.display = 'none';
+        
+        // 3. Set the generated tracking ID in the success popup
+        generatedTracking.textContent = trackingID;
+        
+        // 4. Show the success popup (this is the key step)
+        trackingSuccess.style.display = 'flex'; 
+        
+    } catch (error) {
+        console.error("Error adding document to Firebase: ", error);
+        alert("There was an error booking your shipment. Please try again or contact us directly.");
+    }
+});
+// Copy Tracking ID button functionality
+document.getElementById('copyTrackingBtn')?.addEventListener('click', () => {
+    const trackingID = generatedTracking.textContent;
+    // Use the modern clipboard API
+    navigator.clipboard.writeText(trackingID).then(() => {
+        // Show immediate feedback on success
+        document.getElementById('copyTrackingBtn').innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+             document.getElementById('copyTrackingBtn').innerHTML = '<i class="fas fa-copy"></i> Copy ID';
+        }, 2000); 
+    }).catch(err => {
+        console.error('Could not copy text: ', err);
+        alert('Copy failed. Please copy the ID manually.');
+    });
+});
+/* ================================
+   MODAL CONTROLS
+================================ */
+closeQuoteBtn.addEventListener("click", () => {
+  quoteModal.style.display = "none";
+  trackingSuccess.style.display = "none";
+  quoteForm.style.display = "block";
+});
+
+closeServiceModal?.addEventListener("click", () => {
+  serviceModal.style.display = "none";
+});
+
+requestBtn?.addEventListener("click", () => {
+  serviceModal.style.display = "none";
+  quoteModal.style.display = "flex";
+});
+
+
+// --- Service Data (icon included here) ---
+const serviceData = {
+  custom: {
+    icon: '<i class="fas fa-file-invoice"></i>',
+    title: "Customs Clearance",
+    desc: "Safe, efficient long-distance cargo delivery with tracking.",
+    features: ["Nationwide coverage", "GPS tracking", "Fast customs", "Insured shipments"]
+  },
+  import: {
+    icon: '<i class="fas fa-file-import"></i>',
+    title: "Import Clearance",
+    desc: "Fast and secure air freight worldwide.",
+    features: ["Global coverage", "Priority handling", "Real-time updates"]
+  },
+  export: {
+    icon: '<i class="fas fa-file-export"></i>',
+    title: "Export Clearance",
+    desc: "Reliable sea freight for bulk shipments.",
+    features: ["International routes", "Container tracking", "Customs assistance"]
+  },
+  air: {
+    icon: '<i class="fas fa-plane"></i>',
+    title: "Air Freight",
+    desc: "Secure warehouse facilities for short/long-term storage.",
+    features: ["Modern facilities", "24/7 security", "Short & long-term options"]
+  },
+  ocean: {
+    icon: '<i class="fas fa-ship"></i>',
+    title: "Ocean Freight",
+    desc: "Professional management of premium properties.",
+    features: ["Property management", "Maintenance", "Client support"]
+  },
+  road: {
+    icon: '<i class="fas fa-truck"></i>',
+    title: "Road Transportation",
+    desc: "Fast door-to-door delivery within your city.",
+    features: ["Same-day delivery", "Live updates", "Affordable rates"]
+  },
+  warehouse: {
+    icon: '<i class="fas fa-warehouse"></i>',
+    title: "Warehousing",
+    desc: "Fast door-to-door delivery within your city.",
+    features: ["Same-day delivery", "Live updates", "Affordable rates"]
+  },
+  document: {
+    icon: '<i class="fas fa-clipboard-list"></i>',
+    title: "Documentation",
+    desc: "Fast door-to-door delivery within your city.",
+    features: ["Same-day delivery", "Live updates", "Affordable rates"]
+  },
+  advice: {
+    icon: '<i class="fas fa-users-cog"></i>',
+    title: "Advice & Management",
+    desc: "Fast door-to-door delivery within your city.",
+    features: ["Same-day delivery", "Live updates", "Affordable rates"]
+  }
+};
+
+// --- Open Service Modal ---
+document.querySelectorAll('.freight-card .learn-more-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const card = e.target.closest('.freight-card');
+    const key = card.dataset.service;
+    const data = serviceData[key];
+    if (!data) return;
+
+    modalIcon.innerHTML = data.icon;
+    modalTitle.textContent = data.title;
+    modalDescription.textContent = data.desc;
+    modalFeatures.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+
+    serviceModal.style.display = 'flex';
+  });
+});
+
+// --- Open Quote Modal from Service Modal ---
+requestBtn.addEventListener('click', () => {
+  serviceModal.style.display = 'none'; // close service modal
+  quoteModal.style.display = 'flex';
+  // Optional: pre-fill the service name in form if you want
+  quoteForm.querySelector('input[name="cargo-type"]').value = modalTitle.textContent;
+});
+
+// --- Close Modals ---
+closeServiceModal.addEventListener('click', () => serviceModal.style.display = 'none');
+closeQuoteModal.addEventListener('click', () => quoteModal.style.display = 'none');
+
+// --- Close modals when clicking outside ---
+window.addEventListener('click', e => {
+  if (e.target === serviceModal) serviceModal.style.display = 'none';
+  if (e.target === quoteModal) quoteModal.style.display = 'none';
+});
+
+
+// 🔹 Get visitor info
+async function getVisitorLocation() {
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    return await res.json(); // returns {ip, city, country_name, ...}
+  } catch(e) {
+    return {ip: "unknown", city: "unknown", country_name: "unknown"};
+  }
+}
+
+async function logVisitor() {
+  const loc = await getVisitorLocation();
+  const page = window.location.pathname;
+  const userAgent = navigator.userAgent;
+
+  try {
+    await addDoc(collection(db, "visitorLogs"), {
+      timestamp: serverTimestamp(),
+      page,
+      userAgent,
+      ip: loc.ip,
+      city: loc.city,
+      country: loc.country_name
+    });
+    console.log("Visitor logged:", page, loc.city, loc.country_name);
+  } catch(e) {
+    console.error("Failed to log visitor:", e);
+  }
+}
+
+// Run on page load
+logVisitor();
+</script>
+
+
+
+ <!-- JS -->
+<script type="module" src="services.js" defer></script>
+<script type="module" src="form-handler.js"></script>
+
+</body>
+</html>
