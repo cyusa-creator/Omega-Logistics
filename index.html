@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omega Logistics Ltd - Premium Logistics Solutions</title>
+  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+   <link rel="preload" href="image/logi.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo-container">
+      <a href="index.html" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+        <img src="logo1.webp" alt="Omega Logistics" class="logo">
+        <span class="company-name" data-lang="company_name">Omega Logistics</span>
+      </a>
+      </div>
+      <!-- 🌍 Language Switcher -->
+<div class="language-switcher">
+  <button class="lang-btn" onclick="toggleLangMenu()" aria-expanded="false">🌐</button>
+  <div id="langMenu" class="lang-menu">
+    <div class="lang-option" onclick="selectLanguage('en')">
+      <img src="https://i.ibb.co/q3WVqBWH/us.webp" alt="English Flag"> English
+    </div>
+    <div class="lang-option" onclick="selectLanguage('fr')">
+      <img src="https://i.ibb.co/hx3bqVqT/fr.webp" alt="French Flag"> Français
+    </div>
+    <div class="lang-option" onclick="selectLanguage('rw')">
+      <img src="https://i.ibb.co/WvK95rd6/rw.webp" alt="Rwanda Flag"> Kinyarwanda
+    </div>
+    <div class="lang-option" onclick="selectLanguage('sw')">
+      <img src="https://i.ibb.co/0pc8BqQZ/sw.webp" alt="Tanzania Flag"> Kiswahili
+    </div>
+  </div>
+</div>
+
+
+    <nav>
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+    </nav>
+            <!-- Hamburger Icon -->
+  <div class="menu-icon" id="open-menu">&#9776; </div>
+
+     <nav class="side-menu" id="side-menu">
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+     <div class="close-menu" id="close-menu">&times;</div>
+      
+    </nav>
+
+
+
+
+  </header>
+
+  <!-- Language popup (shows only first visit if not chosen) -->
+<div id="languagePopup" class="language-popup" role="dialog" aria-modal="true">
+  <div class="popup-box" role="document" aria-label="Choose language">
+    <h3>Choose language / Hitamo ururimi</h3>
+    <div class="language-options">
+      <button class="lang-btn" onclick="chooseLanguage('en')">English</button>
+      <button class="lang-btn" onclick="chooseLanguage('fr')">Français</button>
+      <button class="lang-btn" onclick="chooseLanguage('rw')">Kinyarwanda</button>
+      <button class="lang-btn" onclick="chooseLanguage('sw')">Kiswahili</button>
+    </div>
+    <p style="font-size:0.85rem;margin-top:10px;color:rgba(255,255,255,0.95)">You can change language later in the header 🌍</p>
+  </div>
+</div>
+
+
+  <section class="hero">
+      <div class="hero-slideshow">
+     <img src="image/logi.webp" alt="logi" class="active">
+     <img src="image/logist.webp" alt="logist">
+     <img src="image/view.webp" alt="view">
+     <img src="image/used.webp" alt="used">
+     <img src="image/log.webp" alt="used">
+     <img src="image/skyview.webp" alt="used">
+
+  </div>
+
+  <div class="overlay"></div>
+    <div class="hero-content">
+      <h1 data-lang="hero_title">Reliable Logistics, <span>Modern Living</span></h1>
+      <p data-lang="hero_subtitle">With over 10 years of experience, Omega Logistics Ltd delivers trusted transport solutions across East Africa.</p>
+    <div class="btn-group">
+      <a href="servicesample.html" class="btn btn-primary" data-lang="hero_cta">
+          <i class="fas fa-shipping-fast"></i> Request Service
+      </a>
+      <a href="contactsample.html" class="btn btn-secondary" data-lang="hero_ctaa">
+          <i class="fas fa-envelope"></i> Contact Us
+      </a>
+      </div>
+
+<div class="tracking-card">
+  <h2><i class="fas fa-location-arrow"></i> Track Your Shipment</h2>
+  <p>Enter your Waybill or Tracking ID (e.g. <strong>OMG-8821</strong>)</p>
+
+  <div class="tracking-input-group">
+    <input 
+  type="text" 
+  id="trackInput"
+  placeholder="Enter your tracking number (e.g. OMG-8821)"
+  autocomplete="off"
+    />
+  <button onclick="trackShipment()">
+    <i class="fas fa-search"></i> Track
+</button>
+
+  </div>
+
+  <div id="trackingResult"></div>
+ </div>
+
+    </div>
+  </section>
+  
+
+  <section class="about-section">
+    <div class="section-header">
+      <h2 data-lang="about_title" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">About Omega Logistics</h2>
+      <p data-lang="about_subtitle">Dynamic. Effective. Efficient.</p>
+    </div>
+    
+    <div class="about-content">
+      <div class="about-text">
+        <h3 data-lang="about_t" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Leading the Way in East African Logistics</h3>
+        <p data-lang="about_te">Whether you're looking to relocate household goods across the region or move an offshore drilling platform across the seas, OMEGA Logistics has the capability, expertise, and experience to make it happen.</p>
+        <p data-lang="about_tex">Established in 2013, we are one of the leading national clearing and forwarding companies delivering cost-effective solutions throughout the East African Community.</p>
+        <p data-lang="about_text">We keep ahead of the game by constantly innovating our offerings. Our tried and proven multimodal transportation routes ensure international reach whatever your cargo and timeframe.</p>
+      </div>
+    </div>
+
+      <!-- ✅ Advertisement Video -->
+  <div class="about-video">
+    <video src="omega_advert.mp4" autoplay muted loop playsinline preload="none" poster="omega-poster.webp"></video>
+  </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label" data-lang="years">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">5000+</span>
+        <span class="stat-label" data-lang="shipment">Shipments Delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">98%</span>
+        <span class="stat-label" data-lang="client">Client Satisfaction</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label" data-lang="support">Support Available</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(135deg, #0a1929 0%, #1e3a5f 100%);">
+    <div class="section-header">
+      <h2 data-lang="services_title" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Services We Offer You</h2>
+      <p data-lang="service_subtitle">Comprehensive logistics solutions tailored to your needs</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://i.ibb.co/dwJNtXfY/custom.webp" alt="Customs Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/7dN3QBSm"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-file-invoice"></i></div>
+          <h3 data-lang="custom">Customs Clearance</h3>
+          <p data-lang="custom_p">We act on behalf of importers and exporters when clearing goods through customs, saving our clients the mounting work involved.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/bgJxwBKm/import.webp" alt="Import Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/xSHy9j7L"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-file-import"></i></div>
+          <h3 data-lang="import">Import Clearance</h3>
+          <p data-lang="import_p">Our experienced team will walk you through every step of the import process, from customs clearance to regulatory compliance.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/mrdCYwqz/export.webp" alt="Export Clearance" class="service-image" loading="lazy"><a href="https://ibb.co/Y4J7KMkj"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-file-export"></i></div>
+          <h3 data-lang="export">Export Clearance</h3>
+          <p data-lang="export_p">We ensure that export customs clearance processes are conducted seamlessly with customs authorities before cargo departure.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <a href="https://ibb.co/FbgmDf7X"><img src="https://i.ibb.co/qMk7r41C/airfreight.webp" alt="Air Freight" class="service-image" loading="lazy"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-plane"></i></div>
+          <h3 data-lang="air">Air Freight</h3>
+          <p data-lang="air_text">Our experienced airfreight experts ensure fast and reliable solutions in every circumstance.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/7NvbHy05/oceanship.webp" alt="Ocean Freight" class="service-image" loading="lazy"> <a href="https://ibb.co/93nGJYdL"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-ship"></i></div>
+          <h3 data-lang="maritime">Ocean Freight</h3>
+          <p data-lang="maritime_text">Access the world's largest shipping service platform for your specific ocean freight requirements.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/B2hTC1Kg/roadtransport.webp" alt="Road Transportation" class="service-image" loading="lazy"><a href="https://ibb.co/b54NKfRr"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-truck"></i></div>
+          <h3 data-lang="road">Road Transportation</h3>
+          <p data-lang="road_p">Reliable ground transport solutions across East Africa with real-time tracking and secure delivery.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/F4tksrbn/warehou.webp" alt="Warehousing" class="service-image" loading="lazy"> <a href="https://ibb.co/gZCbv2M6"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+          <h3 data-lang="warehouse">Warehousing</h3>
+          <p data-lang="warehouse_p">Complete warehouse services including receiving, storage, packing, tracking, and shipping your products.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/rGdZjKVY/document.webp" alt="Documentation" class="service-image" loading="lazy"><a href="https://ibb.co/SXfKjDzb"></a> 
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+          <h3 data-lang="document">Documentation</h3>
+          <p data-lang="document_p">Automated documentation processes for efficient handling of all paperwork and regulatory requirements.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ibb.co/DPhKhzGx/management.webp" alt="management" class="service-image" loading="lazy"><a href="https://ibb.co/dsFKFjbd"></a>
+        <div class="service-content">
+          <div class="service-icon"><i class="fas fa-users-cog"></i></div>
+          <h3 data-lang="advice">Advice & Management</h3>
+          <p data-lang="advice_p">Expert guidance on all import and export related issues, including turnover tax returns and compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 data-lang="ready" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Ready to Move Forward?</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;" data-lang="ready_p">Let us handle your logistics needs with precision and care</p>
+      <div class="btn-group">
+        <a href="servicesample.html" class="btn btn-primary" data-lang="hero_cta">
+          <i class="fas fa-shipping-fast"></i> Request Service
+        </a>
+        <a href="contactsample.html" class="btn btn-secondary" data-lang="hero_ctaa">
+          <i class="fas fa-envelope"></i> Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-lang="company_name">Omega Logistics Ltd</h4>
+        <p data-lang="footer_p">Professional logistics company connecting businesses across East Africa and beyond.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/YourPageName"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/AngeuweraN"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-lang="quick">Quick Links</h4>
+        <a href="index.html" data-lang="home">Home</a>
+        <a href="aboutsample2.html" data-lang="about">About Us</a>
+        <a href="servicesample.html" data-lang="services">Services</a>
+        <a href="contactsample.html" data-lang="contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-lang="hero_ctaa">Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        <p><i class="fas fa-phone"></i><a href="tel:+250784171803">+250 784171803</a></p>
+        <p><i class="fas fa-envelope"></i><a href="mailto:info@omegalogistics.com">info@omegalogistics.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-lang="last_footer">&copy; 2025 Omega Logistics Ltd. All Rights Reserved.</p>
+      <p data-lang="last_footerp">Website Designed & Developed by <a href="mailto:cyusachr12@gmail.com">Cyusa Chris</a></p>
+    </div>
+  </footer>
+  
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-content">
+      <div class="modal-close" id="closeQuote">&times;</div>
+      <h2>Request a Quote</h2>
+      <form>
+        <input type="text" placeholder="Your Name" data-lang="name" required>
+        <input type="text" placeholder="Company Name (Optional)" data-lang="company">
+        <input type="text" placeholder="Pickup Location" data-lang="pickup" required>
+        <input type="text" placeholder="Delivery Location" data-lang="delivery" required>
+        <input type="text" placeholder="Cargo Type & Size" data-lang="cargo" required>
+        <input type="email" placeholder="Email Address" data-lang="email" required>
+        <input type="tel" placeholder="Phone Number" data-lang="tel" required>
+        <textarea placeholder="Additional Information or Special Instructions" data-lang="message"></textarea>
+        <button type="submit" data-lang="submit">Submit Request</button>
+      </form>
+    </div>
+  </div>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 🔹 Firebase config (your existing project)
+const firebaseConfig = {
+  apiKey: "AIzaSyBkDyxU2WAyy8mBuIH3RmzpnrNY7tea-NU",
+  authDomain: "omega-logistics-bookings.firebaseapp.com",
+  projectId: "omega-logistics-bookings"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🔹 Get visitor info
+async function getVisitorLocation() {
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    return await res.json(); // returns {ip, city, country_name, ...}
+  } catch(e) {
+    return {ip: "unknown", city: "unknown", country_name: "unknown"};
+  }
+}
+
+async function logVisitor() {
+  const loc = await getVisitorLocation();
+  const page = window.location.pathname;
+  const userAgent = navigator.userAgent;
+
+  try {
+    await addDoc(collection(db, "visitorLogs"), {
+      timestamp: serverTimestamp(),
+      page,
+      userAgent,
+      ip: loc.ip,
+      city: loc.city,
+      country: loc.country_name
+    });
+    console.log("Visitor logged:", page, loc.city, loc.country_name);
+  } catch(e) {
+    console.error("Failed to log visitor:", e);
+  }
+}
+
+// Run on page load
+logVisitor();
+
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("trackInput");
+    if (!input) return;
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            trackShipment();
+        }
+    });
+});
+</script>
+
+<script>
+  
+window.trackShipment = async function () {
+
+    const input = document.getElementById("trackInput");
+    const result = document.getElementById("trackingResult");
+
+    if (!input || !result) {
+        alert("Tracking elements missing");
+        return;
+    }
+
+    const trackingID = input.value.trim().toUpperCase();
+
+    if (!trackingID) {
+      result.style.display = "block";
+        result.innerHTML = `
+            <div style="color:red;">
+                Please enter a tracking number.
+            </div>`;
+        return;
+    }
+    result.style.display = "block";
+    result.innerHTML = `
+        <div style="color:#fff;font-weight:600;">
+            Searching shipment <i class="fas fa-spinner fa-spin"></i>
+        </div>`;
+
+    const sheetURL =
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vSqhpFqqdJAf5iiiSwRCT3N2AdGalCp979aBF3iq1VQEXrd9BxN_FHKuYaWexucVmTSVHvwARJHZqZk/pub?output=csv";
+
+    try {
+        const response = await fetch(sheetURL);
+        const csv = await response.text();
+
+        const rows = csv
+            .split("\n")
+            .map(row => row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g));
+
+        let found = false;
+
+        for (let i = 1; i < rows.length; i++) {
+            if (!rows[i] || rows[i].length < 4) continue;
+
+            const id = rows[i][0].replace(/"/g, "").trim().toUpperCase();
+            const status = rows[i][1].replace(/"/g, "").trim();
+            const location = rows[i][2].replace(/"/g, "").trim();
+            const date = rows[i][3].replace(/"/g, "").trim();
+
+            if (id === trackingID) {
+              result.style.display = "block";
+                result.innerHTML = `
+                    <div style="
+                        background:linear-gradient(135deg, var(--accent), #ffd700);
+                        padding:15px;
+                        border-left:5px solid #002147;
+                        margin-top:15px;
+                        border-radius:6px;
+                        box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                        
+                        <h4 style="color:#fff;">
+                            <i class="fas fa-box"></i> ${id}
+                        </h4>
+
+                        <p><strong>Status:</strong> <span style="color:#fff;">${status}</span></p>
+                        <p><strong>Location:</strong> ${location}</p>
+                        <p><strong>Last Update:</strong> ${date}</p>
+                    </div>`;
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+          result.style.display = "block";
+            result.innerHTML = `
+                <div style="color:#b71c1c;background:#ffebee;padding:10px;margin-top:15px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Tracking number not found.
+                </div>`;
+        }
+
+    } catch (err) {
+        console.error(err);
+        result.style.display = "block";
+        result.innerHTML = `
+            <div style="color:red;">
+                Network error. Please try again.
+            </div>`;
+    }
+};
+</script>
+
+
+<script src="homeminified.js" defer></script>
+</body>
+</html>

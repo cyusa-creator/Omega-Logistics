@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Omega Logistics Ltd</title>
+  <link rel="stylesheet" href="aboutminified.css">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  
+  </head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="logo-container">
+      <a href="index.html" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+        <img src="logo1.webp" alt="Omega Logistics" class="logo" loading="lazy">
+        <span class="company-name" data-lang="company_name">Omega Logistics</span>
+      </a>
+    </div>
+      <!-- 🌍 Language Switcher -->
+<div class="language-switcher">
+  <button class="lang-btn" onclick="toggleLangMenu()" aria-expanded="false">🌐</button>
+  <div id="langMenu" class="lang-menu">
+    <div class="lang-option" onclick="selectLanguage('en')">
+      <img src="https://i.ibb.co/q3WVqBWH/us.webp" alt="English Flag"> English
+    </div>
+    <div class="lang-option" onclick="selectLanguage('fr')">
+      <img src="https://i.ibb.co/hx3bqVqT/fr.webp" alt="French Flag"> Français
+    </div>
+    <div class="lang-option" onclick="selectLanguage('rw')">
+      <img src="https://i.ibb.co/WvK95rd6/rw.webp" alt="Rwanda Flag"> Kinyarwanda
+    </div>
+    <div class="lang-option" onclick="selectLanguage('sw')">
+      <img src="https://i.ibb.co/0pc8BqQZ/sw.webp" alt="Tanzania Flag"> Kiswahili
+    </div>
+  </div>
+</div>
+
+
+    <nav>
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+    </nav>
+            <!-- Hamburger Icon -->
+  <div class="menu-icon" id="open-menu">&#9776; </div>
+
+     <nav class="side-menu" id="side-menu">
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+     <div class="close-menu" id="close-menu">&times;</div>
+      
+    </nav>
+
+
+  </header>
+  
+  <!-- Language popup (shows only first visit if not chosen) -->
+<div id="languagePopup" class="language-popup" role="dialog" aria-modal="true">
+  <div class="popup-box" role="document" aria-label="Choose language">
+    <h3>Choose language / Hitamo ururimi</h3>
+    <div class="language-options">
+      <button class="lang-btn" onclick="chooseLanguage('en')">English</button>
+      <button class="lang-btn" onclick="chooseLanguage('fr')">Français</button>
+      <button class="lang-btn" onclick="chooseLanguage('rw')">Kinyarwanda</button>
+      <button class="lang-btn" onclick="chooseLanguage('sw')">Kiswahili</button>
+    </div>
+    <p style="font-size:0.85rem;margin-top:10px;color:rgba(255,255,255,0.95)">You can change language later in the header 🌍</p>
+  </div>
+</div>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+      <div class="hero-slideshow">
+     <img src="image/logi.webp" alt="logi" class="active">
+     <img src="image/logist.webp" alt="logist">
+     <img src="image/view.webp" alt="view">
+     <img src="image/used.webp" alt="used">
+     <img src="image/log.webp" alt="used">
+     <img src="image/skyview.webp" alt="used">
+
+  </div>
+
+  <div class="overlay"></div>
+    <div class="hero-content">
+    <h1 data-lang="about_title">About,  <span>Omega Logistics</span></h1>
+    <p data-lang="about_subtitlee">With over 10 years of experience, Omega Logistics Ltd delivers trusted transport solutions — and now, premium apartments designed for comfort and style.</p>
+    <div class="btn-group">
+      <a href="servicesample.html" class="btn btn-primary" data-lang="hero_cta">
+          <i class="fas fa-shipping-fast"></i> Request Service
+      </a>
+      <a href="contactsample.html" class="btn btn-secondary" data-lang="hero_ctaa">
+          <i class="fas fa-envelope"></i> Contact Us
+      </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- About Content -->
+ <section class="about-section">
+  <div class="container">
+    
+    <div class="section-header">
+      <h2 data-lang="story">Our Story</h2>
+      <p data-lang="story_title">Founded over 10 years ago, Omega Logistics Ltd has grown from a small trucking service to one of the region’s most trusted logistics providers. Our dedication to safety, efficiency, and client satisfaction has helped us expand into real estate, offering modern apartments built with comfort in mind.</p>
+    </div>
+
+    <div class="section-header">
+      <h2 data-lang="mission">Our Mission & Vision</h2>
+      <p data-lang="mission_title">Our mission is to provide reliable and professional logistics solutions while fostering sustainable growth in our communities. Our vision is to be a leading service provider in both transport and real estate, recognized for quality and trust.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <span class="year">2013</span>
+        <h4 data-lang="company">Company Founded</h4>
+        <p data-lang="company_t">Started operations with 3 trucks and a small team, focusing on local transport services.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">2016</span>
+        <h4 data-lang="expand">Expanded Fleet</h4>
+        <p data-lang="expand_t">Increased fleet to 10 trucks and started serving regional clients with advanced logistics solutions.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2025</span>
+        <h4 data-lang="leader">Trusted Leader</h4>
+        <p data-lang="leader_t">Today, Omega Logistics Ltd is a well-known brand in both logistics and property management.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <h2 data-lang="team_title" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Meet Our Dedicated Team</h2>
+    <div class="team-grid">
+      <!-- CEO -->
+      <div class="team-card" onclick="openModal('ceoModal')">
+        <img src="logo1.webp" alt="CEO">
+        <div class="team-info">
+          <h4>Fiola Igihozo</h4>
+          <p class="role" data-lang="job_role">CEO & Founder</p>
+          <p data-lang="job_rolep">Leading the company with vision and dedication to excellence.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/auwera1" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://x.com/AngeuweraN" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Operations Manager -->
+      <div class="team-card" onclick="openModal('opsModal')">
+        <img src="https://i.ibb.co/VYVxnMRX/paul.webp" alt="Operations Manager" loading="lazy"> <a href="https://ibb.co/YB2Xnfmv"></a>
+        <div class="team-info">
+          <h4>John Doe</h4>
+          <p class="role" data-lang="operations">Operations Manager</p>
+          <p data-lang="operations_title">Ensuring smooth logistics and timely deliveries for all clients.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/auwera1" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://x.com/AngeuweraN" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finance Manager -->
+      <div class="team-card" onclick="openModal('financeModal')">
+        <img src="https://i.ibb.co/wFm34cSX/kagame.webp" alt="Finance Manager" loading="lazy"><a href="https://ibb.co/LX7b1NxW"></a>
+        <div class="team-info">
+          <h4>Mark Brown</h4>
+          <p class="role" data-lang="finance">Finance Manager</p>
+          <p data-lang="finance_title">Managing company finances and ensuring sustainable growth.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/auwera1" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://x.com/AngeuweraN" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Software Developer -->
+      <div class="team-card" onclick="openModal('devModal')">
+        <img src="https://i.ibb.co/vx7mmZMq/cyusa.webp" alt="Finance Manager" loading="lazy"><a href="https://ibb.co/d0d66GHM"></a>
+        <div class="team-info">
+          <h4>Cyusa Chris</h4>
+          <p class="role" data-lang="software">Software Developer</p>
+          <p data-lang="software_title">Managing company software and website and ensuring sustainable growth.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/auwera1" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://x.com/AngeuweraN" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popups -->
+<div id="ceoModal" class="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('ceoModal')">×</button>
+    <img src="logo1.webp" alt="CEO" loading="lazy">
+    <h3>Fiola Igihozo</h3>
+    <p class="role" data-lang="leader">CEO & Founder</p>
+    <p data-lang="leader_pa">Fiola founded Omega Logistics Ltd with a mission to redefine transport reliability and excellence in Africa.</p>
+  </div>
+</div>
+
+<div id="opsModal" class="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('opsModal')">×</button>
+    <img src="https://i.ibb.co/VYVxnMRX/paul.webp" alt="paul" alt="Operations Manager" loading="lazy"><a href="https://ibb.co/YB2Xnfmv"></a>
+    <h3>John Doe</h3>
+    <p class="role" data-lang="operations">Operations Manager</p>
+    <p data-lang="operations_pa">John ensures smooth, coordinated logistics across the fleet, guaranteeing efficiency and customer satisfaction.</p>
+  </div>
+</div>
+
+
+<div id="financeModal" class="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('financeModal')">×</button>
+    <img src="https://i.ibb.co/wFm34cSX/kagame.webp" alt="Finance Manager" loading="lazy"><a href="https://ibb.co/LX7b1NxW"></a>
+    <h3>Mark Brown</h3>
+    <p class="role" data-lang="finance">Finance Manager</p>
+    <p data-lang="finance_pa">Mark handles all company finances, ensuring growth, sustainability, and transparent accounting practices.</p>
+  </div>
+</div>
+
+<div id="devModal" class="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('devModal')">×</button>
+    <img src="https://i.ibb.co/vx7mmZMq/cyusa.webp" alt="Software Developer" loading="lazy"><a href="https://ibb.co/d0d66GHM"></a>
+    <h3>Cyusa Chris</h3>
+    <p class="role" data-lang="software">Software Developer</p>
+    <p data-lang="software_pa">Cyusa manages Omega’s digital systems and website, building scalable tech solutions for the company.</p>
+  </div>
+</div>
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 data-lang="ready" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Ready to Move Forward?</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;" data-lang="ready_p">Let us handle your logistics needs with precision and care</p>
+      <div class="btn-group">
+        <a href="servicesample.html" class="btn btn-primary" data-lang="hero_cta">
+          <i class="fas fa-shipping-fast"></i> Request Service
+        </a>
+        <a href="contactsample.html" class="btn btn-secondary" data-lang="hero_ctaa">
+          <i class="fas fa-envelope"></i> Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-lang="company_name">Omega Logistics Ltd</h4>
+        <p data-lang="footer_p">Professional logistics company connecting businesses across East Africa and beyond.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/AngeuweraN"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-lang="quick">Quick Links</h4>
+        <a href="index.html" data-lang="home">Home</a>
+        <a href="aboutsample2.html" data-lang="about">About Us</a>
+        <a href="servicesample.html" data-lang="services">Services</a>
+        <a href="contactsample.html" data-lang="contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        <p><i class="fas fa-phone"></i><a href="tel:+250784171803">+250 784171803</a></p>
+        <p><i class="fas fa-envelope"></i><a href="mailto:info@omegalogistics.com">info@omegalogistics.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-lang="last_footer">© 2025 Omega Logistics Ltd. All Rights Reserved.</p>
+      <p data-lang="last_footerp">Website Designed & Developed by <strong><span>Cyusa Chris</span></strong></p>
+    </div>
+  </footer>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 🔹 Firebase config (your existing project)
+const firebaseConfig = {
+  apiKey: "AIzaSyBkDyxU2WAyy8mBuIH3RmzpnrNY7tea-NU",
+  authDomain: "omega-logistics-bookings.firebaseapp.com",
+  projectId: "omega-logistics-bookings"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🔹 Get visitor info
+async function getVisitorLocation() {
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    return await res.json(); // returns {ip, city, country_name, ...}
+  } catch(e) {
+    return {ip: "unknown", city: "unknown", country_name: "unknown"};
+  }
+}
+
+async function logVisitor() {
+  const loc = await getVisitorLocation();
+  const page = window.location.pathname;
+  const userAgent = navigator.userAgent;
+
+  try {
+    await addDoc(collection(db, "visitorLogs"), {
+      timestamp: serverTimestamp(),
+      page,
+      userAgent,
+      ip: loc.ip,
+      city: loc.city,
+      country: loc.country_name
+    });
+    console.log("Visitor logged:", page, loc.city, loc.country_name);
+  } catch(e) {
+    console.error("Failed to log visitor:", e);
+  }
+}
+
+// Run on page load
+logVisitor();
+</script>
+
+
+
+  <script src="aboutminified.js" defer></script>
+
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Cyusa Chris" />
+  <title>Contact Us | Omega Logistics Ltd</title>
+  <link rel="stylesheet" href="contactminified.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+
+</head>
+<body>
+ <!-- Header -->
+  <header id="header">
+    <div class="logo-container">
+      <a href="index.html" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+        <img src="logo1.webp" alt="Omega Logistics" class="logo">
+        <span class="company-name" data-lang="company_name">Omega Logistics</span>
+      </a>
+      </div>
+      <!-- 🌍 Language Switcher -->
+<div class="language-switcher">
+  <button class="lang-btn" onclick="toggleLangMenu()" aria-expanded="false">🌐</button>
+  <div id="langMenu" class="lang-menu">
+    <div class="lang-option" onclick="selectLanguage('en')">
+      <img src="https://i.ibb.co/q3WVqBWH/us.webp" alt="English Flag"> English
+    </div>
+    <div class="lang-option" onclick="selectLanguage('fr')">
+      <img src="https://i.ibb.co/hx3bqVqT/fr.webp" alt="French Flag"> Français
+    </div>
+    <div class="lang-option" onclick="selectLanguage('rw')">
+      <img src="https://i.ibb.co/WvK95rd6/rw.webp" alt="Rwanda Flag"> Kinyarwanda
+    </div>
+    <div class="lang-option" onclick="selectLanguage('sw')">
+      <img src="https://i.ibb.co/0pc8BqQZ/sw.webp" alt="Tanzania Flag"> Kiswahili
+    </div>
+  </div>
+</div>
+
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+    </nav>
+            <!-- Hamburger Icon -->
+  <div class="menu-icon" id="open-menu">&#9776; </div>
+
+     <nav class="side-menu" id="side-menu">
+      <ul>
+        <li><a href="index.html" data-lang="home">Home</a></li>
+        <li><a href="aboutsample2.html" data-lang="about">About</a></li>
+        <li><a href="servicesample.html" data-lang="services">Services</a></li>
+        <li><a href="contactsample.html" data-lang="contact">Contact</a></li>
+      </ul>
+     <div class="close-menu" id="close-menu">&times;</div>
+      
+    </nav>
+
+
+  </header>
+
+    <!-- Language popup (shows only first visit if not chosen) -->
+<div id="languagePopup" class="language-popup" role="dialog" aria-modal="true">
+  <div class="popup-box" role="document" aria-label="Choose language">
+    <h3>Choose language / Hitamo ururimi</h3>
+    <div class="language-options">
+      <button class="lang-btn" onclick="chooseLanguage('en')">English</button>
+      <button class="lang-btn" onclick="chooseLanguage('fr')">Français</button>
+      <button class="lang-btn" onclick="chooseLanguage('rw')">Kinyarwanda</button>
+      <button class="lang-btn" onclick="chooseLanguage('sw')">Kiswahili</button>
+    </div>
+    <p style="font-size:0.85rem;margin-top:10px;color:rgba(255,255,255,0.95)">You can change language later in the header 🌍</p>
+  </div>
+</div>
+
+  <!-- Contact Hero Section -->
+  <section class="contact-hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+     <h1 data-lang="touch">Get in Touch With Us</h1>
+     <p data-lang="contact_para">We’re here to help with your logistics and real estate needs. Reach out anytime!</p>
+    </div>
+      <div class="hero-slideshow">
+     <img src="image/logi.webp" alt="logi" class="active">
+     <img src="image/logist.webp" alt="logist">
+     <img src="image/view.webp" alt="view">
+     <img src="image/used.webp" alt="used">
+     <img src="image/log.webp" alt="used">
+     <img src="image/skyview.webp" alt="used">
+
+  </div>
+
+
+    
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="hero-section">
+    <h2  data-lang="contact_subtitle" style="text-align: center; background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; "> Contact Information</h2>
+    <p data-lang="contact_paragraph" >Feel free to reach out to us through any of the following methods.</p>     
+    </div>
+    <!-- Left Column - Company Info -->
+  <div class="contact-container"> 
+      <div class="contact-info">
+        <div class="info-item">
+          <div>
+            <h4 data-lang="address_p">Our Address</h4>
+            <p>Kigali, Rwanda</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div>
+            <h4 data-lang="call_us">Call Us</h4>
+           <p>+250784171803</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div>
+            <h4 data-lang="email_lan">Email</h4>
+            <p>info@omegalogistics.rw</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/YourPageName"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/AngeuweraN"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Right Column - Form -->
+      <div class="contact-form">
+        <h2 data-lang="send_message" style="background: linear-gradient(135deg, var(--accent) 0%, #ffd700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; ">Send Us a Message</h2>
+        <form id="contactForm"  data-form-type="contact" action="https://formsubmit.co/cyusachr12@gmail.com" method="POST">
+          <div class="form-group">
+            <input id="name" type="text" name="from_name" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input id="email" type="email" name="from_email" placeholder="Your Email" required />
+            <input type="hidden" name="country" id="userCountry"> 
+          </div>
+          <div class="form-group">
+            <input id="phone" type="text" name="phone" placeholder="Your tel" required />
+          </div>
+          <div class="form-group">
+            <input id="subject" type="text" name="subject" placeholder="Subject" required />
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+          </div>
+                  <!-- FormSubmit special fields -->
+        <input type="hidden" name="_template" value="table"> <!-- produces a neat HTML table email -->
+        <input type="hidden" name="_subject" value="New contact from Omega Logistics website">
+        <input type="hidden" name="_captcha" value="false">
+          <div class="but">
+              <button type="submit" class="learn-more-btn" data-lang="send_message">Send Message</button>
+              <p id="statusMessage" class="status"></p>
+          </div>
+          
+        </form>
+      </div>
+
+  </section>
+
+  <!-- Google Map -->
+  <section class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.4647133997432!2d30.088988799999992!3d-1.9681101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca727264ed5fd%3A0x451716396a81539!2sOMEGA%20LOGISTICS%20LTD!5e0!3m2!1sfr!2srw!4v1761301218865!5m2!1sfr!2srw"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</iframe>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-lang="company_name">Omega Logistics Ltd</h4>
+        <p data-lang="footer_p">Professional logistics company connecting businesses across East Africa and beyond.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/YourPageName"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/auwera1"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/AngeuweraN"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/250784171803"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="quick-links">
+        <h4 data-lang="quick">Quick Links</h4>
+        <ul>
+        <a href="index.html" data-lang="home">Home</a>
+        <a href="aboutsample2.html" data-lang="about">About Us</a>
+        <a href="servicesample.html" data-lang="services">Services</a>
+        <a href="contactsample.html" data-lang="contact">Contact</a>
+        </ul>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        <p><i class="fas fa-phone"></i><a href="tel:+250784171803">+250 784171803</a></p>
+        <p><i class="fas fa-envelope"></i><a href="mailto:info@omegalogistics.com">info@omegalogistics.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-lang="last_footer">© 2025 Omega Logistics Ltd. All Rights Reserved.</p>
+      <p data-lang="last_footerp">Website Designed & Developed by <strong><span>Cyusa Chris</span></strong></p>
+    </div>
+  </footer>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 🔹 Firebase config (your existing project)
+const firebaseConfig = {
+  apiKey: "AIzaSyBkDyxU2WAyy8mBuIH3RmzpnrNY7tea-NU",
+  authDomain: "omega-logistics-bookings.firebaseapp.com",
+  projectId: "omega-logistics-bookings"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🔹 Get visitor info
+async function getVisitorLocation() {
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    return await res.json(); // returns {ip, city, country_name, ...}
+  } catch(e) {
+    return {ip: "unknown", city: "unknown", country_name: "unknown"};
+  }
+}
+
+async function logVisitor() {
+  const loc = await getVisitorLocation();
+  const page = window.location.pathname;
+  const userAgent = navigator.userAgent;
+
+  try {
+    await addDoc(collection(db, "visitorLogs"), {
+      timestamp: serverTimestamp(),
+      page,
+      userAgent,
+      ip: loc.ip,
+      city: loc.city,
+      country: loc.country_name
+    });
+    console.log("Visitor logged:", page, loc.city, loc.country_name);
+  } catch(e) {
+    console.error("Failed to log visitor:", e);
+  }
+}
+
+// Run on page load
+logVisitor();
+</script>
+
+
+
+  <script src="contactminified.js"></script>
+    <script type="module" src="form-handler.js"></script>
+</body>
+</html>

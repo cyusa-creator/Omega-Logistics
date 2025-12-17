@@ -1,0 +1,40 @@
+<!-- Booking form snippet: place inside your services page where the form should appear -->
+<section class="card" style="max-width:760px;margin:28px auto;padding:20px;">
+  <h2>Request a Service / Book</h2>
+
+  <form id="bookingForm" data-form-type="booking" data-to="cyusachr12@gmail.com">
+    <label>Full name
+      <input name="name" id="bk_name" required />
+    </label>
+
+    <label>Email
+      <input name="email" id="bk_email" type="email" required />
+    </label>
+
+    <label>Phone
+      <input name="phone" id="bk_phone" type="tel" />
+    </label>
+
+    <label>Pickup location
+      <input name="pickup" id="bk_pickup" required />
+    </label>
+
+    <label>Date of service
+      <input name="date" id="bk_date" type="date" required />
+    </label>
+
+    <label>Notes (optional)
+      <textarea name="notes" id="bk_notes"></textarea>
+    </label>
+
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_subject" value="New booking from Omega Logistics website">
+    <input type="hidden" name="_captcha" value="false">
+
+    <button class="btn" type="submit">Submit Booking</button>
+    <p id="bookingStatus" class="status"></p>
+  </form>
+</section>
+
+<!-- Make sure your page loads the same shared script -->
+<script type="module" src="form-handler.js"></script>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookings Management | Omega Logistics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="dashboardminified.css">
+</head>
+
+<body>
+<header>
+  <div class="header-left">
+    <div class="logo-container">
+      <a href="admindashboard.html" class="logo-link">
+        <img src="logo1.webp" alt="Omega Logistics" class="logo">
+      </a>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <button class="menu-toggle" id="menuToggle">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="admindashboard.html">Admin Dashboard</a>
+      <a href="dashboard.html">Bookings Management</a>
+      <a href="livevisitors.html">Live Visitors</a>
+      <a href="adminsettings.html">Admin Settings</a>
+    </nav>
+  </div>
+
+  <button class="logout-btn" id="logoutBtn">Logout</button>
+</header>
+
+<div class="main-container">
+
+  <h2 style="color:#0a192f; border-left:4px solid #0a84ff; padding-left:10px;">Bookings Management</h2>
+
+  <div class="controls">
+    <button onclick="sortByDate()">Sort by Date</button>
+    <button onclick="sortByName()">Sort by Name</button>
+    <button onclick="exportExcel()">Export to Excel</button>
+    <button onclick="printPDF()">Print PDF</button>
+
+
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Phone</th><th data-label="Pickup">Pickup</th><th data-label="Delivery">Delivery</th><th>Cargo</th><th data-label="Message">Message</th><th class="status--col">Status</th><th class="actions-col" data-label="Actions">Actions</th><th data-label="Date">Date</th>
+        </tr>
+      </thead>
+      <tbody id="bookingRows"></tbody>
+    </table>
+  </div>
+
+
+</div>
+<div class="chart-container" style="max-width: 1000px; margin: 40px auto; background:#fff; padding:20px; border-radius:16px; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2 style="margin:0; font-size:1.3rem; color:#0a192f;">Bookings Overview</h2>
+    <div class="chart-toggle-buttons">
+      <button id="monthViewBtn" class="active" style="background: #0a84ff; ">Per Month</button>
+      <button id="dayViewBtn" class="day" style="background: #238636;">Per Day</button>
+    </div>
+  </div>
+  <canvas id="monthChart"></canvas>
+</div>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", () => navLinks.classList.toggle("show"));
+</script>
+
+
+
+
+<script src="dashboard.js" type="module"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://smtpjs.com/v3/smtp.js"></script>
+
+</body>
+</html>

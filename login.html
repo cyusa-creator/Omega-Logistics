@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Omega Logistics | Admin Login</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0a1929 0%, #1e3a5f 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e6edf3;
+}
+
+.login-box {
+  background: rgba(255,255,255,0.07);
+  padding: 35px;
+  width: 320px;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 6px 25px rgba(0,0,0,0.3);
+  animation: fadeIn .7s ease;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.logo { width: 80px; margin-bottom: 10px; }
+h2 { margin-bottom: 18px; font-weight: 600; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #345;
+  background: rgba(255,255,255,0.12);
+  color: #e6edf3;
+  outline: none;
+}
+input::placeholder { color: #c9d1d9; }
+
+.password-wrapper { position: relative; }
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #9abecf;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #238636;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: .2s;
+}
+button:hover { background: #2ea043; }
+
+#loginStatus { margin-top: 12px; font-size: 14px; color: #ff6b6b; }
+
+/* Loader */
+.loader {
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <img src="logo1.webp" class="logo" alt="Omega Logistics">
+  <h2>Admin Access</h2>
+
+  <input type="email" id="adminEmail" placeholder="Admin Email">
+
+  <div class="password-wrapper">
+    <input type="password" id="adminPass" placeholder="Password">
+    <span class="toggle-pass" id="togglePass">Show</span>
+  </div>
+
+  <button id="loginBtn">
+    Login
+    <div class="loader" id="loader"></div>
+  </button>
+
+  <p id="loginStatus"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBkDyxU2WAyy8mBuIH3RmzpnrNY7tea-NU",
+  authDomain: "omega-logistics-bookings.firebaseapp.com",
+  projectId: "omega-logistics-bookings"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const adminEmail = document.getElementById("adminEmail");
+const adminPass = document.getElementById("adminPass");
+const togglePass = document.getElementById("togglePass");
+const loginBtn = document.getElementById("loginBtn");
+const loader = document.getElementById("loader");
+const loginStatus = document.getElementById("loginStatus");
+
+// 🔑 Show/Hide password
+togglePass.addEventListener("click", () => {
+  if (adminPass.type === "password") {
+    adminPass.type = "text";
+    togglePass.textContent = "Hide";
+  } else {
+    adminPass.type = "password";
+    togglePass.textContent = "Show";
+  }
+});
+
+// 🔐 Login function
+loginBtn.addEventListener("click", async () => {
+  const email = adminEmail.value.trim();
+  const pass = adminPass.value.trim();
+  loginStatus.textContent = "";
+  loader.style.display = "inline-block";
+
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+    const user = userCredential.user;
+
+    const ref = doc(db, "admins", user.uid);
+    const snap = await getDoc(ref);
+    loader.style.display = "none";
+
+    if (snap.exists()) {
+      const role = snap.data().role || "Editor";
+      localStorage.setItem("adminRole", role);
+      localStorage.setItem("adminEmail", email);
+      window.location.href = "admindashboard.html";
+    } else {
+      loginStatus.textContent = "⚠️ You are not authorized as an admin.";
+    }
+
+  } catch (err) {
+    loader.style.display = "none";
+    console.error(err);
+    loginStatus.textContent = "❌ Incorrect email or password.";
+  }
+});
+</script>
+
+</body>
+</html>
